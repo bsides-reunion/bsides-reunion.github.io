@@ -12,6 +12,7 @@
   /* ---------- Dates (heure de La Réunion, UTC+4, pas d'heure d'été) ---------- */
   var EVENTS = {
     cybertour: '2026-10-23',   // CTF du CyberTour (vendredi 23 octobre 2026, matinée)
+    lyctf: '2026-12-14',       // LyCTF (lundi 14 décembre 2026)
     bsides2027: '2027-03-09'   // BSides Réunion 2027 (mardi 9 mars 2027)
   };
   var DAY = 864e5;
@@ -44,6 +45,12 @@
 
     var hc = $('#hero-count');
     if (hc) hc.textContent = String(Math.max(0, diffDays(EVENTS.bsides2027)));
+
+    // Compte à rebours des cartes : <span data-countdown="bsides2027">…</span>
+    $$('[data-countdown]').forEach(function (el) {
+      var iso = EVENTS[el.getAttribute('data-countdown')];
+      if (iso) el.textContent = rel(diffDays(iso));
+    });
 
     var nextSet = false;
     $$('#cal li').forEach(function (li) {
