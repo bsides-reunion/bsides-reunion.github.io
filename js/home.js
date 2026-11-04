@@ -13,7 +13,7 @@
   var EVENTS = {
     cybertour: '2026-10-23',   // CTF du CyberTour (vendredi 23 octobre 2026, matinée)
     lyctf: '2026-12-14',       // LyCTF (lundi 14 décembre 2026)
-    bsides2027: '2027-03-09'   // BSides Réunion 2027 (mardi 9 mars 2027)
+    bsides2027: '2027-03-11'   // BSides Réunion 2027 (jeudi 11 mars 2027)
   };
   var DAY = 864e5;
   function dayIndex(iso) { var p = iso.split('-'); return Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / DAY); }
@@ -40,7 +40,7 @@
     var c = $('#count-2027');
     if (c) {
       var n = diffDays(EVENTS.bsides2027);
-      c.textContent = n < 0 ? 'C’était le 9 mars' : n === 0 ? 'Aujourd’hui !' : n === 1 ? 'Demain !' : 'Dans ' + n + ' jours';
+      c.textContent = n < 0 ? 'C’était le 11 mars' : n === 0 ? 'Aujourd’hui !' : n === 1 ? 'Demain !' : 'Dans ' + n + ' jours';
     }
 
     var hc = $('#hero-count');
