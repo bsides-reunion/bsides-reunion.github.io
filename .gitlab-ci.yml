@@ -1,0 +1,81 @@
+# Cadre : branche de travail -> dev -> main. Seule main publie sur Pages.
+# Le job pages ne démarre que lorsque index.html est dans le dépôt.
+
+stages:
+  - test
+  - deploy
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH =~ /^(feat|fix|chore|docs|design)\//
+
+validate:
+  stage: test
+  image: alpine:3.20
+  script:
+    - |
+      if [ ! -f index.html ]; then
+        echo "Site absent de ce commit. Validation structurelle ignorée."
+        exit 0
+      fi
+      test -s index.html
+      test -n "$(find css -type f -name '*.css' -print -quit)"
+      test -n "$(find js -type f -name '*.js' -print -quit)"
+      if [ -n "$(find . -type f \( -name '.env' -o -name '.env.*' \) -print -quit)" ]; then
+        echo "Un fichier .env ne doit pas être versionné."
+        exit 1
+      fi
+      echo "Structure du site OK."
+
+guard-target:
+  stage: test
+  image: alpine:3.20
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  script:
+    - |
+      echo "source=${CI_MERGE_REQUEST_SOURCE_BRANCH_NAME} cible=${CI_MERGE_REQUEST_TARGET_BRANCH_NAME}"
+      if [ "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" = "main" ] && [ "$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME" != "dev" ]; then
+        echo "Une branche de travail se merge dans dev. Seule dev peut cibler main."
+        exit 1
+      fi
+      case "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" in
+        dev|main) ;;
+        *)
+          echo "Cible autorisée : dev ou main."
+          exit 1
+          ;;
+      esac
+
+# Seule main publie. dev sert aux tests en local, pas à Pages.
+pages:
+  stage: deploy
+  image: alpine:3.20
+  rules:
+    - exists:
+        - index.html
+      if: $CI_COMMIT_BRANCH == "main"
+  environment:
+    name: pages/$CI_COMMIT_REF_NAME
+    url: $CI_PAGES_URL
+  pages: true
+  script:
+    - mkdir -p public
+    - cp ./*.html public/
+    - if [ -f robots.txt ]; then cp robots.txt public/; fi
+    - if [ -f sitemap.xml ]; then cp sitemap.xml public/; fi
+    - if [ -d css ]; then cp -r css public/; fi
+    - if [ -d js ]; then cp -r js public/; fi
+    - if [ -d img ]; then cp -r img public/; fi
+    - if [ -d logos ]; then cp -r logos public/; fi
+    - if [ -d fonts ]; then cp -r fonts public/; fi
+    - if [ -d 2025 ]; then cp -r 2025 public/; fi
+    - echo "Publication ${CI_COMMIT_BRANCH} à la racine de Pages"
+  artifacts:
+    paths:
+      - public

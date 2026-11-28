@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proposer une intervention · BSides Réunion</title>
-  <meta name="description" content="Proposer une conférence, un atelier ou une démo à BSides Réunion 2027 : le principe, le but des interventions, les critères et comment postuler.">
+  <title>Appel à contributions · BSides La Réunion 2027</title>
+  <meta name="description" content="Appel à contributions de BSides La Réunion 2027, le 11 mars à l’ESIROI. Soumissions sur EasyChair jusqu’au 26 février, en 15–20 ou 20–30 minutes.">
   <link rel="canonical" href="https://bsides-reunion.re/appel-a-contributions.html">
   <meta name="robots" content="index, follow">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BSides Réunion">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:title" content="Proposer une intervention · BSides Réunion">
-  <meta property="og:description" content="Proposer une conférence, un atelier ou une démo à BSides Réunion 2027 : le principe, le but des interventions, les critères et comment postuler.">
+  <meta property="og:title" content="Appel à contributions · BSides La Réunion 2027">
+  <meta property="og:description" content="Appel à contributions de BSides La Réunion 2027, le 11 mars à l’ESIROI. Soumissions sur EasyChair jusqu’au 26 février, en 15–20 ou 20–30 minutes.">
   <meta property="og:url" content="https://bsides-reunion.re/appel-a-contributions.html">
   <meta property="og:image" content="https://bsides-reunion.re/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="BSides Réunion">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Proposer une intervention · BSides Réunion">
-  <meta name="twitter:description" content="Proposer une conférence, un atelier ou une démo à BSides Réunion 2027 : le principe, le but des interventions, les critères et comment postuler.">
+  <meta name="twitter:title" content="Appel à contributions · BSides La Réunion 2027">
+  <meta name="twitter:description" content="Appel à contributions de BSides La Réunion 2027, le 11 mars à l’ESIROI. Soumissions sur EasyChair jusqu’au 26 février, en 15–20 ou 20–30 minutes.">
   <meta name="twitter:image" content="https://bsides-reunion.re/img/og.png">
   <meta name="twitter:image:alt" content="BSides Réunion">
   <meta name="theme-color" content="#070606">
@@ -29,6 +29,13 @@
   <link rel="preload" href="./fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./css/home.css">
   <link rel="stylesheet" href="./css/pages.css">
+  <style>
+    .doc-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 760px) {
+      .doc-grid--two { grid-template-columns: minmax(0, 1fr); }
+      .doc-grid--two .doc-card + .doc-card { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
   <script>
     /* Intro volcanique une seule fois par session (onglet), sauf si mouvement réduit. */
     (function () {
@@ -69,100 +76,58 @@
   </header>
 
   <main class="doc" id="main">
-    <p class="eyebrow">Appel à contributions 2027</p>
-    <h1>Prenez la parole à BSides Réunion</h1>
-    <p class="lead">BSides Réunion est un événement organisé <strong>par la communauté, pour la communauté</strong>, et les intervenant·es en sont le cœur. Expert·e reconnu·e ou débutant·e, venez partager votre passion et vos découvertes, pourvu que ce soit technique. L’appel à contributions de l’édition 2027 (mardi 9 mars 2027, à l’ESIROI) ouvrira prochainement.</p>
+    <p class="eyebrow">BSides La Réunion 2027</p>
+    <h1>Appel à contributions</h1>
+    <p class="lead">Partagez votre passion, votre expérience et vos recherches. BSides La Réunion se tiendra le <strong>jeudi 11 mars 2027</strong> à l’ESIROI de Saint-Pierre.</p>
 
     <div class="doc-body">
       <section>
-        <h2>Le principe</h2>
-        <ul>
-          <li><strong>Vous proposez.</strong> Vous nous écrivez avec votre sujet, le format souhaité et un court résumé.</li>
-          <li><strong>On lit tout.</strong> L’équipe d’organisation étudie chaque proposition et vous répond, que le sujet soit retenu ou non.</li>
-          <li><strong>Le programme se construit.</strong> Les propositions retenues composent la journée, avec un équilibre entre les formats et les thèmes.</li>
-          <li><strong>Le jour J.</strong> Vous présentez, l’équipe s’occupe de la salle et du déroulé.</li>
-        </ul>
+        <h2>Ce que nous cherchons</h2>
+        <p>Nous cherchons des présentations sur les sujets classiques de la cybersécurité comme sur les menaces et les technologies émergentes. Vous pouvez venir avec une recherche terminée ou presque, un outil que vous avez développé, des bonnes pratiques, un retour d’expérience ou une erreur dont vous avez tiré une leçon (ce sont souvent les meilleures présentations). Si votre sujet touche à la sécurité, il a sa place ici.</p>
+        <p>Les conférences BSides sont pensées comme des conversations. Un exposé magistral a ses qualités, mais les idées nouvelles et les collaborations naissent le plus souvent des échanges avec la salle. Prévoyez donc un peu de place pour les questions et la discussion.</p>
       </section>
 
       <section>
-        <h2>Le but des interventions</h2>
-        <div class="doc-grid">
+        <h2>Pourquoi présenter&nbsp;?</h2>
+        <p>Présenter renforce toute la communauté&nbsp;: vous partagez vos connaissances et vos pratiques avec vos pairs et avec les personnes qui débutent dans le métier. C’est aussi l’occasion de rencontrer des gens qui s’intéressent aux mêmes sujets que vous, de lancer des collaborations, de récolter des idées auxquelles vous n’aviez pas pensé et d’avoir un retour immédiat du public sur votre travail.</p>
+        <p>À La Réunion, à plus de 9&nbsp;000&nbsp;km de la plupart des conférences de sécurité, ces rencontres comptent double, et la concurrence pour l’attention du public le même jour est faible.</p>
+      </section>
+
+      <section>
+        <h2>Formats de présentation</h2>
+        <p>Deux formats sont proposés. Le papier écrit est le même pour les deux&nbsp;; seule la durée de la présentation change.</p>
+        <div class="doc-grid doc-grid--two">
           <article class="doc-card">
-            <h3>Partager</h3>
-            <p>Un retour d’expérience, une découverte, une façon de faire qui a marché (ou pas). Des experts, des praticiens, des chercheurs et des passionnés qui racontent ce qu’ils ont vraiment fait.</p>
+            <h3>15–20 minutes</h3>
+            <p>Pour un sujet bien défini, une démonstration d’outil ou un retour d’expérience ciblé.</p>
           </article>
           <article class="doc-card">
-            <h3>Faire pratiquer</h3>
-            <p>Montrer en direct, faire manipuler, laisser repartir le public avec quelque chose. Un atelier ou une démo vaut souvent mieux qu’un long discours.</p>
-          </article>
-          <article class="doc-card">
-            <h3>Faire se rencontrer</h3>
-            <p>Professionnel·les, étudiant·es et chercheur·es de l’île se croisent autour de sujets concrets. Une intervention est aussi un point de départ pour les échanges dans les couloirs.</p>
+            <h3>20–30 minutes</h3>
+            <p>Pour une recherche aboutie ou un sujet qui demande un peu plus de contexte.</p>
           </article>
         </div>
       </section>
 
       <section>
-        <h2>Les formats</h2>
-        <div class="doc-grid">
-          <article class="doc-card">
-            <h3>Conférence · 20&nbsp;min</h3>
-            <p>Un sujet précis, questions et réponses comprises.</p>
-          </article>
-          <article class="doc-card">
-            <h3>Atelier · 2&nbsp;h</h3>
-            <p>On pratique ensemble et chacun·e repart avec quelque chose.</p>
-          </article>
-          <article class="doc-card">
-            <h3>Démo</h3>
-            <p>Un sujet technique, montré en direct.</p>
-          </article>
-        </div>
+        <h2>Modalités de soumission</h2>
+        <p>Les soumissions se font sur <a href="https://easychair.org/conferences/?conf=bsr2027" target="_blank" rel="noopener">EasyChair</a>.</p>
+        <p>Chaque soumission comprend trois éléments&nbsp;: un titre, un résumé et un papier de 2 pages maximum au format IEEE (double colonne), en PDF. Merci d’indiquer dans votre soumission le format de présentation souhaité (15–20 ou 20–30 minutes).</p>
+        <p>Deux pages, c’est court. C’est aussi une longueur que les relecteurs lisent jusqu’au bout. Le <a href="https://www.ieee.org/conferences/publishing/templates.html" target="_blank" rel="noopener">modèle officiel IEEE</a> (Word et LaTeX) est disponible en ligne. Si vous préférez travailler en ligne, le même modèle existe sur Overleaf en cherchant «&nbsp;IEEE Conference Template&nbsp;».</p>
       </section>
 
       <section>
-        <h2>Les thèmes bienvenus</h2>
-        <p>La liste n’est pas limitative : si c’est technique et que vous avez quelque chose à montrer, proposez-le.</p>
+        <h2>Dates importantes</h2>
         <ul>
-          <li>Cloud security</li>
-          <li>IoT</li>
-          <li>Rétro-ingénierie</li>
-          <li>Pentesting</li>
-          <li>Blue team et défense</li>
-          <li>Zero-day</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Les critères de sélection</h2>
-        <ul>
-          <li><strong>Un contenu technique.</strong> Du concret : outils, code, démonstration, résultats. Pas un discours de principe.</li>
-          <li><strong>Du neuf ou du vécu.</strong> Une découverte, un retour d’expérience ou un angle original. Un sujet connu reste bienvenu s’il apporte un regard nouveau.</li>
-          <li><strong>Pas de publicité.</strong> La conférence n’est pas une présentation commerciale d’un produit ou d’une offre.</li>
-          <li><strong>Un sujet clair et tenable.</strong> Un propos délimité, un format adapté, une durée réaliste.</li>
-          <li><strong>Une démarche responsable.</strong> Les vulnérabilités sont présentées après divulgation responsable, et le <a href="./code-de-conduite.html">code de conduite</a> s’applique à toutes et à tous.</li>
-          <li><strong>Tous les niveaux.</strong> Parler pour la première fois en public n’est pas un obstacle.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Comment postuler</h2>
-        <p>L’appel n’est pas encore ouvert. Les dates et les modalités précises seront annoncées sur ce site et sur nos réseaux. Vous pouvez déjà nous écrire pour être prévenu·e, ou nous parler de votre idée.</p>
-        <p>Votre proposition, par e-mail, contient :</p>
-        <ul>
-          <li>le titre de l’intervention ;</li>
-          <li>le format souhaité (conférence, atelier ou démo) ;</li>
-          <li>un résumé de quelques lignes : ce que le public va apprendre, et le niveau attendu ;</li>
-          <li>une courte présentation de vous ;</li>
-          <li>vos besoins techniques éventuels.</li>
+          <li><strong>Date limite de soumission.</strong> Vendredi 26 février 2027.</li>
+          <li><strong>Notification aux auteurs et autrices.</strong> Jeudi 4 mars 2027.</li>
+          <li><strong>Conférence.</strong> Jeudi 11 mars 2027.</li>
         </ul>
       </section>
 
       <section class="doc-card">
-        <h2>Vous avez quelque chose à montrer&nbsp;?</h2>
-        <p>Écrivez-nous dès maintenant : on vous prévient dès l’ouverture de l’appel.</p>
-        <p><a class="btn btn-primary" href="mailto:contact@bsides-reunion.re?subject=%5BCFP%202027%5D%20Pr%C3%A9venez-moi%20de%20l%E2%80%99ouverture"><span class="bi">contact@bsides-reunion.re <span class="arr" aria-hidden="true">→</span></span></a></p>
-        <p>Objet recommandé : <em>[CFP 2027] Titre de l’intervention - Prénom Nom</em></p>
+        <h2>Déposer une proposition</h2>
+        <p>Titre, résumé, papier IEEE de deux pages, et le format choisi&nbsp;: 15–20 ou 20–30 minutes.</p>
+        <p><a class="btn btn-primary" href="https://easychair.org/conferences/?conf=bsr2027" target="_blank" rel="noopener"><span class="bi">Soumettre sur EasyChair <span class="arr" aria-hidden="true">↗</span></span></a></p>
       </section>
     </div>
   </main>
@@ -177,6 +142,7 @@
         <a class="foot-mail" href="mailto:contact@bsides-reunion.re">contact@bsides-reunion.re</a>
         <ul class="socials">
           <li><a href="https://www.instagram.com/bsidesreunion/" target="_blank" rel="noopener" aria-label="Instagram de BSides Réunion"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/bsides-reunion/" target="_blank" rel="noopener" aria-label="LinkedIn de BSides Réunion"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a></li>
           <li><a href="https://discord.gg/W29jZfNpn" target="_blank" rel="noopener" aria-label="Discord de BSides Réunion"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.1 0c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.5 0c-.2-.4-.5-.9-.6-1.3a.1.1 0 0 0-.1 0A19.7 19.7 0 0 0 3.6 4.4a.1.1 0 0 0 0 0C.5 9 0 13.6.1 18.1a.1.1 0 0 0 .1.1 19.9 19.9 0 0 0 6 3 .1.1 0 0 0 .1 0c.5-.6.9-1.3 1.2-2a.1.1 0 0 0 0-.1 13 13 0 0 1-1.9-.9.1.1 0 0 1 0-.2l.4-.3a.1.1 0 0 1 .1 0c3.9 1.8 8.2 1.8 12 0a.1.1 0 0 1 .1 0l.4.3a.1.1 0 0 1 0 .2 12.3 12.3 0 0 1-1.9.9.1.1 0 0 0 0 .1c.4.7.8 1.4 1.2 2a.1.1 0 0 0 .1 0 19.8 19.8 0 0 0 6-3 .1.1 0 0 0 .1-.1c.5-5.2-.8-9.7-3.5-13.7a.1.1 0 0 0 0 0zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.7 10.4 8 10.4s2.2 1.1 2.2 2.5-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.4-2.2 2.4z"/></svg></a></li>
         </ul>
       </div>
@@ -185,8 +151,8 @@
         <ul>
           <li><a href="./index.html#cybertour">CyberTour · 23 octobre 2026</a></li>
           <li><a href="./index.html#ctf">Les CTF</a></li>
-          <li><a href="./index.html#infos">BSides 2027 · 9 mars</a></li>
-          <li><a href="https://ctf.inge.re" target="_blank" rel="noopener">ctf.inge.re <span aria-hidden="true">↗</span></a></li>
+          <li><a href="./bsides-2027.html">BSides 2027 · 11 mars</a></li>
+          <li><a href="https://ctf.bsides-reunion.re" target="_blank" rel="noopener">ctf.bsides-reunion.re <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
       <nav class="foot-col" aria-label="Informations">
